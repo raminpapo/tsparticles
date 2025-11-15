@@ -1,0 +1,7 @@
+# Keywords: package.dist.json
+
+**File**: `paths/svg/package.dist.json`
+**Total Keywords**: 0
+
+## Keyword Index
+

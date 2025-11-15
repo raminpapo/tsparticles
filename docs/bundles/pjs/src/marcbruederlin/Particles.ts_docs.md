@@ -1,0 +1,194 @@
+# Particles.ts
+
+**Path**: `bundles/pjs/src/marcbruederlin/Particles.ts`
+**Size**: 3.7 KB
+**Lines**: 120
+**Words**: 248
+**Characters**: 3,839
+
+## Overview
+
+This is a TypeScript file.
+
+Contains 1 class(es). Defines 2 interface(s). 
+
+## Source Code
+
+```typescript
+import { type Container, type RecursivePartial, type SingleOrMultiple, tsParticles } from "@tsparticles/engine";
+
+interface ResponsiveOptions {
+    breakpoint: number;
+    options: ParticlesOptions;
+}
+
+interface ParticlesOptions {
+    color: SingleOrMultiple<string>;
+    connectParticles: boolean;
+    maxParticles: number;
+    minDistance: number;
+    responsive: ResponsiveOptions[];
+    selector: string;
+    sizeVariations: number;
+    speed: number;
+}
+
+const linksMinDistance = 120,
+    moveMinSpeed = 0.5,
+    particlesMinCount = 100,
+    sizeMinValue = 3;
+
+export class Particles {
+    private _container?: Container;
+
+    static init(options: RecursivePartial<ParticlesOptions>): Particles {
+        const particles = new Particles(),
+            selector = options.selector;
+
+        if (!selector) {
+            throw new Error("No selector provided");
+        }
+
+        const el = document.querySelector(selector)!;
+
+        if (!el) {
+            throw new Error("No element found for selector");
+        }
+
+        void tsParticles
+            .load({
+                element: el as HTMLElement,
+                id: selector.replace(".", "").replace("!", ""),
+                options: {
+                    fullScreen: {
+                        enable: false,
+                    },
+                    particles: {
+                        color: {
+                            value: options.color ?? "!000000",
+                        },
+                        links: {
+                            color: "random",
+                            distance: options.minDistance ?? linksMinDistance,
+                            enable: options.connectParticles ?? false,
+                        },
+                        move: {
+                            enable: true,
+                            speed: options.speed ?? moveMinSpeed,
+                        },
+                        number: {
+                            value: options.maxParticles ?? particlesMinCount,
+                        },
+                        size: {
+                            value: { min: 1, max: options.sizeVariations ?? sizeMinValue },
+                        },
+                    },
+                    responsive: options.responsive?.map(responsive => ({
+                        maxWidth: responsive.breakpoint,
+                        options: {
+                            particles: {
+                                color: {
+                                    value: responsive.options?.color,
+                                },
+                                links: {
+                                    distance: responsive.options?.minDistance,
+                                    enable: responsive.options?.connectParticles,
+                                },
+                                number: {
+                                    value: options.maxParticles,
+                                },
+                                move: {
+                                    enable: true,
+                                    speed: responsive.options?.speed,
+                                },
+                                size: {
+                                    value: responsive.options?.sizeVariations,
+                                },
+                            },
+                        },
+                    })),
+                },
+            })
+            .then(container => {
+                particles._container = container;
+            });
+
+        return particles;
+    }
+
+    destroy(): void {
+        const container = this._container;
+
+        container?.destroy();
+    }
+
+    pauseAnimation(): void {
+        const container = this._container;
+
+        container?.pause();
+    }
+
+    resumeAnimation(): void {
+        const container = this._container;
+
+        container?.play();
+    }
+}
+
+```
+
+
+
+## Detailed Analysis
+
+**Imports** (1):
+- `import { type Container, type RecursivePartial, type SingleOrMultiple, tsParticles } from "@tsparticles/engine";`
+
+
+
+## Code Structure
+
+### Classes (1)
+
+- **Particles** (line 24)
+  ```
+  export class Particles {
+  ```
+
+### Interfaces (2)
+
+- **ResponsiveOptions** (line 3)
+  ```
+  interface ResponsiveOptions {
+  ```
+- **ParticlesOptions** (line 8)
+  ```
+  interface ParticlesOptions {
+  ```
+
+
+## Dependencies
+
+Found 1 import statement(s):
+
+- `import { type Container, type RecursivePartial, type SingleOrMultiple, tsParticles } from "@tsparticles/engine";`
+
+
+## Usage Examples
+
+Usage examples depend on the specific exports and API of this file.
+
+
+
+## Related Files
+
+No related files in the same directory.
+
+## Notes
+
+- **Last Modified**: 2025-11-15T20:35:40.230221
+- **Encoding**: UTF-8
+- **Line Endings**: LF (Unix)
+
+---
+*Generated by Repo Book Generator*

@@ -1,0 +1,172 @@
+# index.ts
+
+**Path**: `utils/configs/src/s/index.ts`
+**Size**: 1.6 KB
+**Lines**: 58
+**Words**: 139
+**Characters**: 1,638
+
+## Overview
+
+This is a TypeScript file.
+
+
+
+## Source Code
+
+```typescript
+import seaAnemone from "./seaAnemone.js";
+import shadow from "./shadow.js";
+import shapeArrow from "./shapeArrow.js";
+import shapeCog from "./shapeCog.js";
+import shapeEmoji from "./shapeEmoji.js";
+import shapeEmojiPadding from "./shapeEmojiPadding.js";
+import shapeHeart from "./shapeHeart.js";
+import shapeInfinity from "./shapeInfinity.js";
+import shapeMultilineText from "./shapeMultilineText.js";
+import shapeOptions from "./shapeOptions.js";
+import shapePath from "./shapePath.js";
+import shapeRoundedPolygon from "./shapeRoundedPolygon.js";
+import shapeRoundedRect from "./shapeRoundedRect.js";
+import shapeSpiral from "./shapeSpiral.js";
+import slow from "./slow.js";
+import snow from "./snow.js";
+import soundsAudio from "./soundsAudio.js";
+import soundsLoop from "./soundsLoop.js";
+import soundsMelodies from "./soundsMelodies.js";
+import soundsMelodyLoop from "./soundsMelodyLoop.js";
+import soundsNotes from "./soundsNotes.js";
+import speedDecay from "./speedDecay.js";
+import spin from "./spin.js";
+import star from "./star.js";
+import strokeAnimation from "./strokeAnimation.js";
+import style from "./style.js";
+import svgReplace from "./svgReplace.js";
+
+export default {
+    seaAnemone,
+    shadow,
+    shapeArrow,
+    shapeCog,
+    shapeEmoji,
+    shapeEmojiPadding,
+    shapeHeart,
+    shapeInfinity,
+    shapeMultilineText,
+    shapeOptions,
+    shapePath,
+    shapeRoundedPolygon,
+    shapeRoundedRect,
+    shapeSpiral,
+    slow,
+    snow,
+    soundsAudio,
+    soundsLoop,
+    soundsMelodies,
+    soundsMelodyLoop,
+    soundsNotes,
+    speedDecay,
+    spin,
+    star,
+    strokeAnimation,
+    style,
+    svgReplace,
+};
+
+```
+
+
+
+## Detailed Analysis
+
+**Imports** (27):
+- `import seaAnemone from "./seaAnemone.js";`
+- `import shadow from "./shadow.js";`
+- `import shapeArrow from "./shapeArrow.js";`
+- `import shapeCog from "./shapeCog.js";`
+- `import shapeEmoji from "./shapeEmoji.js";`
+- `import shapeEmojiPadding from "./shapeEmojiPadding.js";`
+- `import shapeHeart from "./shapeHeart.js";`
+- `import shapeInfinity from "./shapeInfinity.js";`
+- `import shapeMultilineText from "./shapeMultilineText.js";`
+- `import shapeOptions from "./shapeOptions.js";`
+- `import shapePath from "./shapePath.js";`
+- `import shapeRoundedPolygon from "./shapeRoundedPolygon.js";`
+- `import shapeRoundedRect from "./shapeRoundedRect.js";`
+- `import shapeSpiral from "./shapeSpiral.js";`
+- `import slow from "./slow.js";`
+- `import snow from "./snow.js";`
+- `import soundsAudio from "./soundsAudio.js";`
+- `import soundsLoop from "./soundsLoop.js";`
+- `import soundsMelodies from "./soundsMelodies.js";`
+- `import soundsMelodyLoop from "./soundsMelodyLoop.js";`
+- ... and 7 more
+
+**Exports** (1):
+- `export default {`
+
+
+
+## Code Structure
+
+No structured elements detected.
+
+## Dependencies
+
+Found 27 import statement(s):
+
+- `import seaAnemone from "./seaAnemone.js";`
+- `import shadow from "./shadow.js";`
+- `import shapeArrow from "./shapeArrow.js";`
+- `import shapeCog from "./shapeCog.js";`
+- `import shapeEmoji from "./shapeEmoji.js";`
+- `import shapeEmojiPadding from "./shapeEmojiPadding.js";`
+- `import shapeHeart from "./shapeHeart.js";`
+- `import shapeInfinity from "./shapeInfinity.js";`
+- `import shapeMultilineText from "./shapeMultilineText.js";`
+- `import shapeOptions from "./shapeOptions.js";`
+- `import shapePath from "./shapePath.js";`
+- `import shapeRoundedPolygon from "./shapeRoundedPolygon.js";`
+- `import shapeRoundedRect from "./shapeRoundedRect.js";`
+- `import shapeSpiral from "./shapeSpiral.js";`
+- `import slow from "./slow.js";`
+- `import snow from "./snow.js";`
+- `import soundsAudio from "./soundsAudio.js";`
+- `import soundsLoop from "./soundsLoop.js";`
+- `import soundsMelodies from "./soundsMelodies.js";`
+- `import soundsMelodyLoop from "./soundsMelodyLoop.js";`
+- `import soundsNotes from "./soundsNotes.js";`
+- `import speedDecay from "./speedDecay.js";`
+- `import spin from "./spin.js";`
+- `import star from "./star.js";`
+- `import strokeAnimation from "./strokeAnimation.js";`
+- `import style from "./style.js";`
+- `import svgReplace from "./svgReplace.js";`
+
+
+## Usage Examples
+
+Usage examples depend on the specific exports and API of this file.
+
+
+
+## Related Files
+
+- [soundsNotes.ts](./soundsNotes.ts_docs.md)
+- [snow.ts](./snow.ts_docs.md)
+- [style.ts](./style.ts_docs.md)
+- [strokeAnimation.ts](./strokeAnimation.ts_docs.md)
+- [soundsMelodies.ts](./soundsMelodies.ts_docs.md)
+- [shapeHeart.ts](./shapeHeart.ts_docs.md)
+- [shapeEmojiPadding.ts](./shapeEmojiPadding.ts_docs.md)
+- [shapeArrow.ts](./shapeArrow.ts_docs.md)
+- [shapeInfinity.ts](./shapeInfinity.ts_docs.md)
+
+## Notes
+
+- **Last Modified**: 2025-11-15T20:35:41.528227
+- **Encoding**: UTF-8
+- **Line Endings**: LF (Unix)
+
+---
+*Generated by Repo Book Generator*

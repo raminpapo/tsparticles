@@ -1,0 +1,342 @@
+# ConfettiOptions.ts
+
+**Path**: `bundles/confetti/src/ConfettiOptions.ts`
+**Size**: 5.2 KB
+**Lines**: 267
+**Words**: 534
+**Characters**: 5,350
+
+## Overview
+
+This is a TypeScript file.
+
+**File Header**:
+```
+/**
+ *
+ */
+```
+
+Contains 1 class(es). 
+
+## Source Code
+
+```typescript
+import {
+    type ICoordinates,
+    type IOptionLoader,
+    type IShapeValues,
+    type RecursivePartial,
+    type ShapeData,
+    type SingleOrMultiple,
+    deepExtend,
+    isArray,
+    isNull,
+    percentDenominator,
+} from "@tsparticles/engine";
+import type { IConfettiOptions } from "./IConfettiOptions.js";
+
+/**
+ *
+ */
+export class ConfettiOptions implements IConfettiOptions, IOptionLoader<IConfettiOptions> {
+    /**
+     *
+     */
+    angle: number;
+
+    /**
+     *
+     */
+    colors: SingleOrMultiple<string>;
+
+    /**
+     *
+     */
+    count: number;
+
+    /**
+     *
+     */
+    decay: number;
+
+    /**
+     *
+     */
+    disableForReducedMotion: boolean;
+
+    /**
+     *
+     */
+    drift: number;
+
+    /**
+     *
+     */
+    flat: boolean;
+
+    /**
+     *
+     */
+    gravity: number;
+
+    /**
+     *
+     */
+    position: ICoordinates;
+
+    /**
+     *
+     */
+    scalar: number;
+
+    /**
+     *
+     */
+    shapeOptions: ShapeData;
+
+    /**
+     *
+     */
+    shapes: SingleOrMultiple<string>;
+
+    /**
+     *
+     */
+    spread: number;
+
+    /**
+     *
+     */
+    startVelocity: number;
+
+    /**
+     *
+     */
+    ticks: number;
+
+    /**
+     *
+     */
+    zIndex: number;
+
+    /**
+     *
+     */
+    constructor() {
+        this.angle = 90;
+        this.count = 50;
+        this.spread = 45;
+        this.startVelocity = 45;
+        this.decay = 0.9;
+        this.gravity = 1;
+        this.drift = 0;
+        this.ticks = 200;
+        this.position = {
+            x: 50,
+            y: 50,
+        };
+        this.colors = ["#26ccff", "#a25afd", "#ff5e7e", "#88ff5a", "#fcff42", "#ffa62d", "#ff36ff"];
+        this.shapes = ["square", "circle"];
+        this.scalar = 1;
+        this.zIndex = 100;
+        this.disableForReducedMotion = true;
+        this.flat = false;
+        this.shapeOptions = {};
+    }
+
+    /**
+     * @deprecated use position instead
+     * @returns the origin of the confetti
+     */
+    get origin(): ICoordinates {
+        return {
+            x: this.position.x / percentDenominator,
+            y: this.position.y / percentDenominator,
+        };
+    }
+
+    /**
+     * @deprecated use position instead
+     */
+    set origin(value: ICoordinates) {
+        this.position.x = value.x * percentDenominator;
+        this.position.y = value.y * percentDenominator;
+    }
+
+    /**
+     * @deprecated use count instead
+     * @returns the number of particles
+     */
+    get particleCount(): number {
+        return this.count;
+    }
+
+    /**
+     * @deprecated use count instead
+     */
+    set particleCount(value: number) {
+        this.count = value;
+    }
+
+    /**
+     *
+     * @param data -
+     */
+    load(data?: RecursivePartial<IConfettiOptions>): void {
+        if (isNull(data)) {
+            return;
+        }
+
+        if (data.angle !== undefined) {
+            this.angle = data.angle;
+        }
+
+        const count = data.count ?? data.particleCount;
+
+        if (count !== undefined) {
+            this.count = count;
+        }
+
+        if (data.spread !== undefined) {
+            this.spread = data.spread;
+        }
+
+        if (data.startVelocity !== undefined) {
+            this.startVelocity = data.startVelocity;
+        }
+
+        if (data.decay !== undefined) {
+            this.decay = data.decay;
+        }
+
+        if (data.flat !== undefined) {
+            this.flat = data.flat;
+        }
+
+        if (data.gravity !== undefined) {
+            this.gravity = data.gravity;
+        }
+
+        if (data.drift !== undefined) {
+            this.drift = data.drift;
+        }
+
+        if (data.ticks !== undefined) {
+            this.ticks = data.ticks;
+        }
+
+        const origin = data.origin;
+
+        if (origin && !data.position) {
+            data.position = {
+                x: origin.x !== undefined ? origin.x * percentDenominator : undefined,
+                y: origin.y !== undefined ? origin.y * percentDenominator : undefined,
+            };
+        }
+
+        const position = data.position;
+
+        if (position) {
+            if (position.x !== undefined) {
+                this.position.x = position.x;
+            }
+
+            if (position.y !== undefined) {
+                this.position.y = position.y;
+            }
+        }
+
+        if (data.colors !== undefined) {
+            if (isArray(data.colors)) {
+                this.colors = [...data.colors];
+            } else {
+                this.colors = data.colors;
+            }
+        }
+
+        const options = data.shapeOptions;
+
+        if (options !== undefined) {
+            for (const shape in options) {
+                const item = options[shape];
+
+                if (item) {
+                    this.shapeOptions[shape] = deepExtend(this.shapeOptions[shape] ?? {}, item) as IShapeValues[];
+                }
+            }
+        }
+
+        if (data.shapes !== undefined) {
+            if (isArray(data.shapes)) {
+                this.shapes = [...data.shapes];
+            } else {
+                this.shapes = data.shapes;
+            }
+        }
+
+        if (data.scalar !== undefined) {
+            this.scalar = data.scalar;
+        }
+
+        if (data.zIndex !== undefined) {
+            this.zIndex = data.zIndex;
+        }
+
+        if (data.disableForReducedMotion !== undefined) {
+            this.disableForReducedMotion = data.disableForReducedMotion;
+        }
+    }
+}
+
+```
+
+
+
+## Detailed Analysis
+
+**Imports** (2):
+- `import {`
+- `import type { IConfettiOptions } from "./IConfettiOptions.js";`
+
+
+
+## Code Structure
+
+### Classes (1)
+
+- **ConfettiOptions** (line 18)
+  ```
+  export class ConfettiOptions implements IConfettiOptions, IOptionLoader<IConfettiOptions> {
+  ```
+
+
+## Dependencies
+
+Found 2 import statement(s):
+
+- `import {`
+- `import type { IConfettiOptions } from "./IConfettiOptions.js";`
+
+
+## Usage Examples
+
+Usage examples depend on the specific exports and API of this file.
+
+
+
+## Related Files
+
+- [bundle.ts](./bundle.ts_docs.md)
+- [confetti.ts](./confetti.ts_docs.md)
+- [index.ts](./index.ts_docs.md)
+- [IConfettiOptions.ts](./IConfettiOptions.ts_docs.md)
+
+## Notes
+
+- **Last Modified**: 2025-11-15T20:35:40.211221
+- **Encoding**: UTF-8
+- **Line Endings**: LF (Unix)
+
+---
+*Generated by Repo Book Generator*

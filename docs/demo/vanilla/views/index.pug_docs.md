@@ -1,0 +1,278 @@
+# index.pug
+
+**Path**: `demo/vanilla/views/index.pug`
+**Size**: 16.7 KB
+**Lines**: 218
+**Words**: 449
+**Characters**: 17,066
+
+## Overview
+
+This is a PUG file.
+
+
+
+## Source Code
+
+```
+doctype html
+html(lang="en")
+    head
+        meta(charset="utf-8")
+        meta(name="description", content= "tsParticles")
+        meta(name="author", content= "Matteo Bruni")
+        meta(name="apple-mobile-web-app-capable" content="yes")
+        meta(name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no")
+
+        meta(name="twitter:card" content="summary_large_image")
+        meta(name="twitter:creator" content="@HollowMatt_ITA")
+        meta(name="twitter:image:src" content="https://particles.js.org/images/demo2.png")
+        meta(property="og:title" content="tsParticles - A lightweight TypeScript library for creating particles")
+        meta(property="og:site_name" content="tsParticles")
+        meta(property="og:url" content="https://particles.js.org/")
+        meta(property="og:description" content="A lightweight TypeScript library for creating particles.")
+        meta(property="og:image" content="https://particles.js.org/images/demo2.png")
+
+        title tsParticles
+        link(href="/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css")
+        link(href="/fontawesome/css/all.css" rel="stylesheet" type="text/css")
+        link(href="/jsoneditor/jsoneditor.css" rel="stylesheet" type="text/css")
+        link(href="/stylesheets/main.css" rel="stylesheet" type="text/css")
+        style.
+            #tsparticles {
+                width: 500px;
+                height: 500px;
+            }
+
+    body
+        .container-fluid.m-0.vh-100
+            .row.h-100
+                #sidebar.col-3.p-0.h-100(style="overflow: auto; z-index: 10000;")
+                    .row.p-1
+                        .col
+                            .input-group
+                                select.custom-select#presets
+
+                                .btn-group.input-group-append
+                                    button#btnUpdate.btn.btn-primary.btn-xs(type="button") Reload Particles
+                                    .btn-group
+                                        button.btn.btn-primary.dropdown-toggle(type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false") Share
+                                        .dropdown-menu
+                                            a.dropdown-item(target="_blank" href="https://www.facebook.com/dialog/feed?app_id=508841200049663&link=https://particles.js.org&picture=https://particles.js.org/images/demo2.png&name=tsParticles&description=tsParticles%20-%20A%20lightweight%20TypeScript%20library%20for%20creating%20particles&redirect_uri=https://particles.js.org") Facebook
+                                            a.dropdown-item(target="_blank" href="https://twitter.com/intent/tweet?text=tsParticles%20-%20A%20lightweight%20TypeScript%20library%20for%20creating%20particles&url=https://particles.js.org&hashtags=typescript,particles,html5,webdesign&via=HollowMatt_ITA") Twitter
+                                            a.dropdown-item(target="_blank" href="https://www.linkedin.com/shareArticle?mini=true&url=https://particles.js.org&title=tsParticles&summary=A%20lightweight%20TypeScript%20library%20for%20creating%20particles&source=https://particles.js.org") LinkedIn
+                                            a.dropdown-item(target="_blank" href="https://dev.to/new?prefill=---%5Cn%20title%3A%20tsParticles%5Cn%20published%3A%20false%5Cn%20tags%3A%20javascript%2C%20showdev%2C%20webdesign%2C%20github%5Cn%20---%5Cn%20%5Cn%20%5Cn%20%5Cn%20tsParticles%20-%20A%20lightweight%20TypeScript%20library%20for%20creating%20particles%20https://particles.js.org%5Cn") Dev
+                                            a.dropdown-item(target="_blank" href="http://www.pinterest.com/pin/create/button/?url=https://particles.js.org&media=https://particles.js.org/images/demo2.png&description=tsParticles%20-%20A%20lightweight%20TypeScript%20library%20for%20creating%20particles%20https://particles.js.org" data-pin-do="buttonPin" data-pin-config="above") Pinterest
+                                            a.dropdown-item(target="_blank" href="mailto:steve@jobs.com?subject=tsParticles%20-%20A%20lightweight%20TypeScript%20library%20for%20creating%20particles&body=tsParticles%20-%20A%20lightweight%20TypeScript%20library%20for%20creating%20particles%20https://particles.js.org") Email
+                                    .btn-group
+                                        button.btn.btn-primary.dropdown-toggle(type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false") Other
+                                        .dropdown-menu
+                                            a#export-config.dropdown-item(href="#") Export Config
+                                            a#export-image.dropdown-item(href="#") Export Image
+                                            a#export-video.dropdown-item(href="#") Export Video
+                                            .dropdown-divider
+                                            a#toggle-stats.dropdown-item(href="#") Toggle Stats
+                                            .dropdown-divider
+                                            a#codepen-export.dropdown-item(href="#") Export to CodePen
+                    .row
+                        .col
+                            #editor
+                #tsparticles-container.col.p-0.h-100
+                    .circle.repulse(style="width: 200px; height: 200px; background-color: rgba(255, 255, 255, .5); border-radius: 100px; position: absolute; top: 10%; left: 10%; margin-left: -100px; margin-bottom: -100px; z-index: 200")
+                    .circle.bubble(style="width: 200px; height: 200px; background-color: rgba(255, 255, 255, .5); border-radius: 100px; position: absolute; top: 10%; right: 10%; margin-right: -100px; margin-bottom: -100px; z-index: 200")
+                    .rectangle.repulse(style="width: 200px; height: 200px; background-color: rgba(255, 255, 255, .5); position: absolute; bottom: 10%; left: 10%; margin-left: -100px; margin-top: -100px; z-index: 200")
+                    .rectangle.bubble(style="width: 200px; height: 200px; background-color: rgba(255, 255, 255, .5); position: absolute; bottom: 10%; right: 10%; margin-right: -100px; margin-top: -100px; z-index: 200")
+                    .circle.bounce(style="width: 200px; height: 200px; background-color: rgba(255, 255, 255, .5); border-radius: 100px; position: absolute; top: 10%; right: 50%; margin-right: -100px; margin-bottom: -100px; z-index: 200")
+                    .rectangle.bounce(style="width: 200px; height: 200px; background-color: rgba(255, 255, 255, .5); position: absolute; bottom: 10%; left: 50%; margin-left: -100px; margin-top: -100px; z-index: 200")
+                    #tsparticles
+                    .github
+                        a.btn.btn-link(href="https://github.com/tsparticles/tsparticles" title="Find more info on GitHub")
+                            img#gh-mark.img-fluid(src="https://particles.js.org/images/GitHub-Mark-120px-plus.png" alt="")
+                            span#gh-project tsParticles
+                    span.toggle-sidebar
+                        span.caret-right
+                            i.fas.fa-caret-right
+                        span.caret-left
+                            i.fas.fa-caret-left
+                    #stats(hidden)
+                    #count
+                        div
+                            | Particles:&nbsp;
+                            span#particles-count
+                        div
+                            | Z Particles:&nbsp;
+                            span#z-particles-count
+                        div
+                            | Pool:&nbsp;
+                            span#pool-count
+
+        #exportModal.modal.fade(tabindex="-1" role="dialog" aria-labelledby="exportModalLabel" aria-hidden="true")
+            .modal-dialog.modal-lg(role="document")
+                .modal-content
+                    .modal-header
+                        h5#exportModalLabel.modal-title Export
+                        button.close(type="button" data-dismiss="modal" aria-label="Close")
+                        span(aria-hidden="true") &times;
+                    .modal-body
+                        .modal-body-content
+                    .modal-footer
+                        button.btn.btn-primary(type="button" data-dismiss="modal") Close
+
+        form(action="https://codepen.io/pen/define" method="POST" target="_blank" hidden id="code-pen-form")
+            input(type="hidden" name="data" value="" id="code-pen-data")
+            input(type="submit" value="Create Pen")
+
+        script(src="/jquery/jquery.slim.min.js")
+        script(src="/bootstrap/js/bootstrap.bundle.min.js")
+        script(src="/fontawesome/js/all.min.js")
+        script(src="/jsoneditor/jsoneditor.min.js")
+        script(src="/lodash/lodash.min.js")
+        script(src="/stats.ts/dist/stats.min.js")
+        script(src="/tsparticles-smooth-value-noise/tsparticles.smooth.value.noise.min.js")
+        script(src="/tsparticles-perlin-noise/tsparticles.perlin.noise.min.js")
+        script(src="/tsparticles-simplex-noise/tsparticles.simplex.noise.min.js")
+        script(src="/tsparticles-fractal-noise/tsparticles.fractal.noise.min.js")
+        script(src="/tsparticles-engine/tsparticles.engine.min.js")
+        script(src="/tsparticles-configs/tsparticles.configs.min.js")
+        script(src="/tsparticles-basic/tsparticles.basic.min.js")
+        script(src="/tsparticles-pjs/tsparticles.pjs.min.js")
+        script(src="/tsparticles-slim/tsparticles.slim.min.js")
+        script(src="/tsparticles/tsparticles.min.js")
+        script(src="/tsparticles-all/tsparticles.all.min.js")
+        script(src="/interaction-external-attract/tsparticles.interaction.external.attract.min.js")
+        script(src="/interaction-external-bounce/tsparticles.interaction.external.bounce.min.js")
+        script(src="/interaction-external-bubble/tsparticles.interaction.external.bubble.min.js")
+        script(src="/interaction-external-connect/tsparticles.interaction.external.connect.min.js")
+        script(src="/interaction-external-grab/tsparticles.interaction.external.grab.min.js")
+        script(src="/interaction-external-pause/tsparticles.interaction.external.pause.min.js")
+        script(src="/interaction-external-push/tsparticles.interaction.external.push.min.js")
+        script(src="/interaction-external-remove/tsparticles.interaction.external.remove.min.js")
+        script(src="/interaction-external-repulse/tsparticles.interaction.external.repulse.min.js")
+        script(src="/interaction-external-slow/tsparticles.interaction.external.slow.min.js")
+        script(src="/interaction-particles-attract/tsparticles.interaction.particles.attract.min.js")
+        script(src="/interaction-particles-collisions/tsparticles.interaction.particles.collisions.min.js")
+        script(src="/interaction-particles-links/tsparticles.interaction.particles.links.min.js")
+        script(src="/move-base/tsparticles.move.base.min.js")
+        script(src="/move-parallax/tsparticles.move.parallax.min.js")
+        script(src="/shape-circle/tsparticles.shape.circle.min.js")
+        script(src="/shape-image/tsparticles.shape.image.min.js")
+        script(src="/shape-line/tsparticles.shape.line.min.js")
+        script(src="/shape-polygon/tsparticles.shape.polygon.min.js")
+        script(src="/shape-square/tsparticles.shape.square.min.js")
+        script(src="/shape-star/tsparticles.shape.star.min.js")
+        script(src="/shape-text/tsparticles.shape.text.min.js")
+        script(src="/updater-color/tsparticles.updater.color.min.js")
+        script(src="/updater-destroy/tsparticles.updater.destroy.min.js")
+        script(src="/updater-life/tsparticles.updater.life.min.js")
+        script(src="/updater-opacity/tsparticles.updater.opacity.min.js")
+        script(src="/updater-out-modes/tsparticles.updater.out-modes.min.js")
+        script(src="/updater-rotate/tsparticles.updater.rotate.min.js")
+        script(src="/updater-size/tsparticles.updater.size.min.js")
+        script(src="/updater-stroke-color/tsparticles.updater.stroke-color.min.js")
+        script(src="/updater-tilt/tsparticles.updater.tilt.min.js")
+        script(src="/updater-twinkle/tsparticles.updater.twinkle.min.js")
+        script(src="/updater-roll/tsparticles.updater.roll.min.js")
+        script(src="/updater-wobble/tsparticles.updater.wobble.min.js")
+        script(src="/interaction-external-trail/tsparticles.interaction.external.trail.min.js")
+        script(src="/plugin-absorbers/tsparticles.plugin.absorbers.min.js")
+        script(src="/plugin-emitters/tsparticles.plugin.emitters.min.js")
+        script(src="/plugin-poisson-disc/tsparticles.plugin.poisson.min.js")
+        script(src="/plugin-polygon-mask/tsparticles.plugin.polygon-mask.min.js")
+        script(src="/interaction-external-particle/tsparticles.interaction.external.particle.min.js")
+        script(src="/interaction-external-pop/tsparticles.interaction.external.pop.min.js")
+        script(src="/interaction-light/tsparticles.interaction.light.min.js")
+        script(src="/interaction-particles-repulse/tsparticles.interaction.particles.repulse.min.js")
+        script(src="/updater-gradient/tsparticles.updater.gradient.min.js")
+        script(src="/updater-orbit/tsparticles.updater.orbit.min.js")
+        script(src="/plugin-canvas-mask/tsparticles.plugin.canvas-mask.min.js")
+        script(src="/plugin-easing-back/tsparticles.plugin.easing.back.min.js")
+        script(src="/plugin-easing-circ/tsparticles.plugin.easing.circ.min.js")
+        script(src="/plugin-easing-cubic/tsparticles.plugin.easing.cubic.min.js")
+        script(src="/plugin-easing-expo/tsparticles.plugin.easing.expo.min.js")
+        script(src="/plugin-easing-linear/tsparticles.plugin.easing.linear.min.js")
+        script(src="/plugin-easing-quad/tsparticles.plugin.easing.quad.min.js")
+        script(src="/plugin-easing-quart/tsparticles.plugin.easing.quart.min.js")
+        script(src="/plugin-easing-quint/tsparticles.plugin.easing.quint.min.js")
+        script(src="/plugin-easing-sine/tsparticles.plugin.easing.sine.min.js")
+        script(src="/plugin-emitters-shape-canvas/tsparticles.plugin.emitters.shape.canvas.min.js")
+        script(src="/plugin-emitters-shape-circle/tsparticles.plugin.emitters.shape.circle.min.js")
+        script(src="/plugin-emitters-shape-path/tsparticles.plugin.emitters.shape.path.min.js")
+        script(src="/plugin-emitters-shape-polygon/tsparticles.plugin.emitters.shape.polygon.min.js")
+        script(src="/plugin-emitters-shape-square/tsparticles.plugin.emitters.shape.square.min.js")
+        script(src="/plugin-export-image/tsparticles.plugin.export.image.min.js")
+        script(src="/plugin-export-json/tsparticles.plugin.export.json.min.js")
+        script(src="/plugin-export-video/tsparticles.plugin.export.video.min.js")
+        script(src="/plugin-hex-color/tsparticles.plugin.hexColor.min.js")
+        script(src="/plugin-hsl-color/tsparticles.plugin.hslColor.min.js")
+        script(src="/plugin-hsv-color/tsparticles.plugin.hsvColor.min.js")
+        script(src="/plugin-named-color/tsparticles.plugin.namedColor.min.js")
+        script(src="/plugin-oklch-color/tsparticles.plugin.oklchColor.min.js")
+        script(src="/plugin-rgb-color/tsparticles.plugin.rgbColor.min.js")
+        script(src="/plugin-infection/tsparticles.plugin.infection.min.js")
+        script(src="/plugin-motion/tsparticles.plugin.motion.min.js")
+        script(src="/plugin-sounds/tsparticles.plugin.sounds.min.js")
+        script(src="/effect-bubble/tsparticles.effect.bubble.min.js")
+        script(src="/effect-trail/tsparticles.effect.trail.min.js")
+        script(src="/shape-arrow/tsparticles.shape.arrow.min.js")
+        script(src="/shape-cards/tsparticles.shape.cards.min.js")
+        script(src="/shape-cog/tsparticles.shape.cog.min.js")
+        script(src="/shape-emoji/tsparticles.shape.emoji.min.js")
+        script(src="/shape-heart/tsparticles.shape.heart.min.js")
+        script(src="/shape-infinity/tsparticles.shape.infinity.min.js")
+        script(src="/shape-path/tsparticles.shape.path.min.js")
+        script(src="/shape-rounded-polygon/tsparticles.shape.rounded-polygon.min.js")
+        script(src="/shape-rounded-rect/tsparticles.shape.rounded-rect.min.js")
+        script(src="/shape-spiral/tsparticles.shape.spiral.min.js")
+        script(src="/path-curves/tsparticles.path.curves.min.js")
+        script(src="/path-curl-noise/tsparticles.path.curl.noise.min.js")
+        script(src="/path-fractal-noise/tsparticles.path.fractal.noise.min.js")
+        script(src="/path-perlin-noise/tsparticles.path.perlin.noise.min.js")
+        script(src="/path-polygon/tsparticles.path.polygon.min.js")
+        script(src="/path-simplex-noise/tsparticles.path.simplex.noise.min.js")
+        script(src="/path-svg/tsparticles.path.svg.min.js")
+        script(src="/path-zig-zag/tsparticles.path.zigzag.min.js")
+        script(src="/javascripts/demo.js")
+
+```
+
+
+
+## Detailed Analysis
+
+No specific analysis patterns detected.
+
+## Code Structure
+
+No structured elements detected.
+
+## Dependencies
+
+No explicit dependencies detected.
+
+## Usage Examples
+
+Usage examples depend on the specific exports and API of this file.
+
+
+
+## Related Files
+
+- [slim.pug](./slim.pug_docs.md)
+- [pjs.pug](./pjs.pug_docs.md)
+- [playground.pug](./playground.pug_docs.md)
+- [bundle.pug](./bundle.pug_docs.md)
+- [domEmitters.pug](./domEmitters.pug_docs.md)
+- [click.pug](./click.pug_docs.md)
+- [basic.pug](./basic.pug_docs.md)
+- [themes.pug](./themes.pug_docs.md)
+- [fireworks.pug](./fireworks.pug_docs.md)
+- [pjs2.pug](./pjs2.pug_docs.md)
+
+## Notes
+
+- **Last Modified**: 2025-11-15T20:35:40.753224
+- **Encoding**: UTF-8
+- **Line Endings**: LF (Unix)
+
+---
+*Generated by Repo Book Generator*
